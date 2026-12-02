@@ -153,4 +153,4 @@ brews:
       bin.install "shelly"
       generate_completions_from_executable(bin/"shelly", "completion")
     test: |
-      system "#{bin}/shelly", "--version"
+      system "#{bin}/shelly", "version"
