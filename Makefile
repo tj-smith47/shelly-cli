@@ -113,11 +113,7 @@ install:
 ## lint: Run golangci-lint (supports FILE= for single file)
 lint:
 	@echo "Running linter..."
-ifdef FILE
-	@golangci-lint run --timeout 5m $(FILE)
-else
-	@golangci-lint run --timeout 5m
-endif
+	@task lint -- $(FILE)
 
 ## manpages: Generate man pages
 manpages:

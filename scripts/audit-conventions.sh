@@ -594,7 +594,9 @@ if [[ $AUDIT_ONLY == "false" ]]; then
     fi
 
     section "Linting"
-    if golangci-lint run --timeout 5m ./... 2>&1; then
+    # task lint runs the pinned golangci-lint; the installed one may be newer
+    # and pass code that CI rejects.
+    if task lint -- ./... 2>&1; then
         success "Lint passed"
     else
         error "Lint failed"

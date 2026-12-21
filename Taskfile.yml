@@ -7,6 +7,10 @@ vars:
   BINARY: shelly
   # Pinned to match CI (.github/workflows/*). Keep in sync.
   GOLANGCI_VERSION: v2.12.2
+  # Run at the pinned version on the pinned Go, whatever is installed: a newer
+  # golangci-lint passes code that the version CI installs rejects, and the
+  # pinned one cannot read the packages of a newer Go.
+  GOLANGCI: GOTOOLCHAIN=go{{.GO_VERSION}} go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@{{.GOLANGCI_VERSION}}
   LINT_TIMEOUT: 5m
   VERSION:
     sh: git describe --tags --always --dirty 2>/dev/null || echo dev
@@ -100,12 +104,12 @@ tasks:
     desc: Run golangci-lint (single file via -- <path>, e.g. task lint -- internal/foo.go)
     aliases: [l]
     cmds:
-      - golangci-lint run --timeout {{.LINT_TIMEOUT}} {{.CLI_ARGS}}
+      - "{{.GOLANGCI}} run --timeout {{.LINT_TIMEOUT}} {{.CLI_ARGS}}"
 
   lint:fix:
     desc: Run golangci-lint with auto-fix
     cmds:
-      - golangci-lint run --fix --timeout {{.LINT_TIMEOUT}}
+      - "{{.GOLANGCI}} run --fix --timeout {{.LINT_TIMEOUT}}"
 
   fmt:
     desc: Format code (go fmt + goimports)
