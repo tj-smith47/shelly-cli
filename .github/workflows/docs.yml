@@ -43,6 +43,9 @@ env:
   # The docs theme (doks-core 1.9.4) reads .Site.Language.Locale, which Hugo
   # 0.153 does not have; the site build failed on every push with it.
   HUGO_VERSION: "0.165.0"
+  # The theme compiles its stylesheet with Dart Sass, which Hugo runs from
+  # PATH. Stay on 1.x: Bootstrap's styles call colour functions 2.x removed.
+  DART_SASS_VERSION: "1.109.0"
   GO_VERSION: "1.26.10"
 
 jobs:
@@ -171,6 +174,13 @@ jobs:
         with:
           hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
+
+      - name: Setup Dart Sass
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/dart-sass.tar.gz" \
+            "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          tar -C "$RUNNER_TEMP" -xf "$RUNNER_TEMP/dart-sass.tar.gz"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
