@@ -99,6 +99,12 @@ func (r *mockResolver) SetDeviceAuth(name, username, password string) error {
 	return r.mgr.SetDeviceAuth(name, username, password)
 }
 
+// Registry reports the mock's own manager, so the service records what it
+// learns about a device there and not in the process-wide default.
+func (r *mockResolver) Registry() *config.Manager {
+	return r.mgr
+}
+
 func (r *mockResolver) ResolveWithGeneration(_ context.Context, identifier string) (model.Device, error) {
 	return r.mgr.ResolveDevice(identifier)
 }

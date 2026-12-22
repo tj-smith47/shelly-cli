@@ -88,7 +88,7 @@ func (m *Manager) tryIPRemap(ctx context.Context, dev model.Device, originalErr 
 	}
 
 	// Success! Update config silently
-	if err := config.UpdateDeviceAddress(dev.Name, newIP); err != nil {
+	if err := config.RegistryOf(m.resolver).UpdateDeviceAddress(dev.Name, newIP); err != nil {
 		iostreams.DebugErr("failed to persist new IP", err)
 		// Continue anyway - connection works, just won't persist
 	} else {
@@ -134,7 +134,7 @@ func (m *Manager) tryGen1IPRemap(ctx context.Context, dev model.Device, original
 	// but the discovery already matched by MAC, so we trust it
 
 	// Success! Update config silently
-	if err := config.UpdateDeviceAddress(dev.Name, newIP); err != nil {
+	if err := config.RegistryOf(m.resolver).UpdateDeviceAddress(dev.Name, newIP); err != nil {
 		iostreams.DebugErr("failed to persist new IP", err)
 		// Continue anyway - connection works, just won't persist
 	} else {

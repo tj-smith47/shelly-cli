@@ -137,7 +137,7 @@ func (s *Service) RestoreToAP(
 	addr := ""
 	if res != nil && res.Reachable && res.Address != "" {
 		addr = res.Address
-		updateRegistryAddress(registryName, addr, bkp)
+		s.updateRegistryAddress(registryName, addr, bkp)
 	}
 	if err != nil {
 		return result, addr, restoreAPError(err, restoreTarget{
@@ -348,12 +348,13 @@ func destabilizedStep(res *reprovision.RestoreResult) string {
 // address, registering a fresh entry from the backup's device info when the name
 // is not yet known. A name that already resolves to the new address is left
 // untouched.
-func updateRegistryAddress(name, addr string, bkp *backup.DeviceBackup) {
-	if dev, ok := config.GetDevice(name); ok {
+func (s *Service) updateRegistryAddress(name, addr string, bkp *backup.DeviceBackup) {
+	registry := config.RegistryOf(s.resolver)
+	if dev, ok := registry.GetDevice(name); ok {
 		if dev.Address == addr {
 			return
 		}
-		if err := config.UpdateDeviceAddress(name, addr); err != nil {
+		if err := registry.UpdateDeviceAddress(name, addr); err != nil {
 			debug.TraceEvent("restore-to-ap: update address for %s: %v", name, err)
 		}
 		return

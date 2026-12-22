@@ -385,10 +385,10 @@ func TestRestoreToAP_RegistryUpdate(t *testing.T) {
 
 	t.Run("existing entry is moved", func(t *testing.T) {
 		withIsolatedConfig(t)
-		updateRegistryAddress(testRegName, "10.0.0.1", gen1Backup())
 		svc := restoreService(func(context.Context, *reprovision.RestoreOptions) (*reprovision.RestoreResult, error) {
 			return &reprovision.RestoreResult{Address: testLANAddr, Reachable: true}, nil
 		})
+		svc.updateRegistryAddress(testRegName, "10.0.0.1", gen1Backup())
 		if _, _, err := svc.RestoreToAP(context.Background(), testAPSSID, "", testRegName, gen1Backup(), backup.RestoreOptions{}); err != nil {
 			t.Fatalf("RestoreToAP: %v", err)
 		}

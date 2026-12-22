@@ -154,7 +154,7 @@ func (s *Service) deviceInfoGen2(ctx context.Context, identifier string, dev mod
 	if err != nil {
 		return nil, err
 	}
-	refreshDeviceMetadata(identifier, result)
+	s.refreshDeviceMetadata(identifier, result)
 	return result, nil
 }
 
@@ -169,7 +169,7 @@ func (s *Service) deviceInfoGen1(ctx context.Context, identifier string, dev mod
 	if err != nil {
 		return nil, err
 	}
-	refreshDeviceMetadata(identifier, result)
+	s.refreshDeviceMetadata(identifier, result)
 	return result, nil
 }
 
@@ -206,7 +206,7 @@ func (s *Service) DeviceStatus(ctx context.Context, identifier string) (*DeviceS
 		return nil
 	})
 	if err == nil && result.Info != nil {
-		refreshDeviceMetadata(identifier, result.Info)
+		s.refreshDeviceMetadata(identifier, result.Info)
 	}
 	return result, err
 }
@@ -255,7 +255,7 @@ func (s *Service) DeviceStatusGen1(ctx context.Context, identifier string) (*Dev
 		return nil
 	})
 	if err == nil && result.Info != nil {
-		refreshDeviceMetadata(identifier, result.Info)
+		s.refreshDeviceMetadata(identifier, result.Info)
 	}
 	return result, err
 }
@@ -399,10 +399,11 @@ func (s *Service) deviceInfoFor(ctx context.Context, identifier string, dev mode
 // device identifier to find the config entry, falling back to name-based
 // lookup for devices without a stored MAC. Updates Type, Generation, Address,
 // and MAC. Model is not stored — it's derived from Type on config load.
-func refreshDeviceMetadata(identifier string, info *DeviceInfo) {
+func (s *Service) refreshDeviceMetadata(identifier string, info *DeviceInfo) {
 	if info == nil {
 		return
 	}
+	registry := config.RegistryOf(s.resolver)
 
 	updates := config.DeviceUpdates{
 		MAC:        info.MAC,
@@ -413,8 +414,8 @@ func refreshDeviceMetadata(identifier string, info *DeviceInfo) {
 
 	// MAC-based lookup is authoritative — find config key by MAC first
 	if info.MAC != "" {
-		if key := config.FindDeviceKeyByMAC(info.MAC); key != "" {
-			if err := config.UpdateDeviceInfo(key, updates); err != nil {
+		if key := registry.FindDeviceKeyByMAC(info.MAC); key != "" {
+			if err := registry.UpdateDeviceInfo(key, updates); err != nil {
 				debug.TraceEvent("metadata refresh for %s (key=%s): %v", identifier, key, err)
 			}
 			return
@@ -422,7 +423,7 @@ func refreshDeviceMetadata(identifier string, info *DeviceInfo) {
 	}
 
 	// Fallback: name-based lookup (for devices without a stored MAC yet)
-	if err := config.UpdateDeviceInfo(identifier, updates); err != nil {
+	if err := registry.UpdateDeviceInfo(identifier, updates); err != nil {
 		// Expected for IP-addressed devices not in registry
 		debug.TraceEvent("metadata refresh for %s: %v", identifier, err)
 	}

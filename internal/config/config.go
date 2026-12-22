@@ -551,6 +551,21 @@ func SetDefaultManager(mgr *Manager) {
 	defaultManagerOnce.Do(func() {})
 }
 
+// RegistryOf returns the manager that source keeps its devices in: the one a
+// resolver bound to its own registry reports through a Registry method, and
+// the default manager for anything else. A caller that looks a device up and
+// then writes to it holds the returned manager for both steps, so the write
+// reaches the registry the device came from even when the default manager is
+// replaced in between.
+func RegistryOf(source any) *Manager {
+	if carrier, ok := source.(interface{ Registry() *Manager }); ok {
+		if mgr := carrier.Registry(); mgr != nil {
+			return mgr
+		}
+	}
+	return getDefaultManager()
+}
+
 // getDefaultManager returns the package-level default manager.
 // Used by package-level convenience functions (Load, Get, etc.).
 func getDefaultManager() *Manager {

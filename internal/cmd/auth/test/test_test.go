@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/tj-smith47/shelly-cli/internal/cmdutil"
+	"github.com/tj-smith47/shelly-cli/internal/config"
 	"github.com/tj-smith47/shelly-cli/internal/mock"
 	"github.com/tj-smith47/shelly-cli/internal/model"
 	"github.com/tj-smith47/shelly-cli/internal/shelly"
@@ -381,5 +382,38 @@ func TestRun_DeviceNotFound(t *testing.T) {
 	err = run(context.Background(), opts)
 	if err == nil {
 		t.Error("Expected error for nonexistent device")
+	}
+}
+
+// A probe records what it learned about the device in the registry the device
+// was resolved from. Every test here names its device "locked" and installs
+// its registry as the process-wide default, so a write to the default lands in
+// whichever test installed last and repoints that test's device at this
+// test's mock server. The second registry carries the probed MAC to stand in
+// for the default being replaced between the lookup by MAC and the write.
+//
+//nolint:paralleltest // Uses global config.SetDefaultManager via demo.InjectIntoFactory
+func TestRun_ProbeLeavesOtherRegistriesAlone(t *testing.T) {
+	probing, probed := startDevices(t, 2, rightPassword)
+	_, other := startDevices(t, 2, rightPassword)
+
+	mine, ok := probed.ConfigMgr.GetDevice(lockedDevice)
+	if !ok {
+		t.Fatal("the probed registry has no locked device")
+	}
+	if err := other.ConfigMgr.UpdateDeviceInfo(lockedDevice, config.DeviceUpdates{MAC: mine.MAC}); err != nil {
+		t.Fatalf("UpdateDeviceInfo: %v", err)
+	}
+	before, ok := other.ConfigMgr.GetDevice(lockedDevice)
+	if !ok {
+		t.Fatal("the other registry has no locked device")
+	}
+
+	if err := execute(t, probing, lockedDevice); err != nil {
+		t.Fatalf("Execute() error = %v", err)
+	}
+	after, ok := other.ConfigMgr.GetDevice(lockedDevice)
+	if !ok || after.Address != before.Address {
+		t.Errorf("a probe through one registry repointed another: address %q -> %q", before.Address, after.Address)
 	}
 }
