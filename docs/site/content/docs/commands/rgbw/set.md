@@ -37,34 +37,34 @@ shelly rgbw set <device> [flags]
 ### Options
 
 ```
-  -b, --blue int         Blue value (0-255) (default -1)
-      --brightness int   Brightness (0-100) (default -1)
-  -g, --green int        Green value (0-255) (default -1)
-  -h, --help             help for set
-  -i, --id int           RGBW component ID (default 0)
-      --on               Turn on
-  -r, --red int          Red value (0-255) (default -1)
-  -w, --white int        White channel value (0-100) (default -1)
+  -b, --blue int            Blue value (0-255) (default -1)
+      --brightness int      Brightness (0-100) (default -1)
+  -g, --green int           Green value (0-255) (default -1)
+  -h, --help[=true|false]   help for set
+  -i, --id int              RGBW component ID (default 0)
+      --on[=true|false]     Turn on
+  -r, --red int             Red value (0-255) (default -1)
+  -w, --white int           White channel value (0-100) (default -1)
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string           Config file (default $HOME/.config/shelly/config.yaml)
-  -F, --fields                  Print available field names for use with --jq and --template
-  -Q, --jq stringArray          Apply jq expression to filter output (repeatable, joined with |)
-      --log-categories string   Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
-      --log-json                Output logs in JSON format
-      --no-color                Disable colored output
-      --no-headers              Hide table headers in output
-      --offline                 Only read from cache, error on cache miss
-  -o, --output string           Output format (table, json, yaml, template) (default "table")
-      --plain                   Disable borders and colors (machine-readable output)
-  -q, --quiet                   Suppress non-essential output
-      --raw                     Print the exact device response(s) as a JSON array and suppress normal output
-      --refresh                 Bypass cache and fetch fresh data from device
-      --template string         Go template string for output (use with -o template)
-  -v, --verbose count           Increase verbosity (-v=info, -vv=debug, -vvv=trace)
+      --config string             Config file (default $HOME/.config/shelly/config.yaml)
+  -F, --fields[=true|false]       Print available field names for use with --jq and --template
+  -Q, --jq stringArray            Apply jq expression to filter output (repeatable, joined with |)
+      --log-categories string     Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
+      --log-json[=true|false]     Output logs in JSON format
+      --no-color[=true|false]     Disable colored output
+      --no-headers[=true|false]   Hide table headers in output
+      --offline[=true|false]      Only read from cache, error on cache miss
+  -o, --output string             Output format (table, json, yaml, template) (default "table")
+      --plain[=true|false]        Disable borders and colors (machine-readable output)
+  -q, --quiet[=true|false]        Suppress non-essential output
+      --raw[=true|false]          Print the exact device response(s) as a JSON array and suppress normal output
+      --refresh[=true|false]      Bypass cache and fetch fresh data from device
+      --template string           Go template string for output (use with -o template)
+  -v, --verbose count             Increase verbosity (-v=info, -vv=debug, -vvv=trace)
 ```
 
 ### SEE ALSO

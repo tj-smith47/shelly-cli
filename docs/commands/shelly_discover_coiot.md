@@ -47,31 +47,31 @@ shelly discover coiot [flags]
 ### Options
 
 ```
-      --gen1-only          Show only Gen1 devices
-  -h, --help               help for coiot
-      --register           Automatically register discovered devices
-      --skip-existing      Skip devices already registered (default true)
-  -t, --timeout duration   Discovery timeout (default 10s)
-  -v, --verbose            Show detailed Gen1-specific information
+      --gen1-only[=true|false]       Show only Gen1 devices
+  -h, --help[=true|false]            help for coiot
+      --register[=true|false]        Automatically register discovered devices
+      --skip-existing[=true|false]   Skip devices already registered (default true)
+  -t, --timeout duration             Discovery timeout (default 10s)
+  -v, --verbose[=true|false]         Show detailed Gen1-specific information
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string           Config file (default $HOME/.config/shelly/config.yaml)
-  -F, --fields                  Print available field names for use with --jq and --template
-  -Q, --jq stringArray          Apply jq expression to filter output (repeatable, joined with |)
-      --log-categories string   Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
-      --log-json                Output logs in JSON format
-      --no-color                Disable colored output
-      --no-headers              Hide table headers in output
-      --offline                 Only read from cache, error on cache miss
-  -o, --output string           Output format (table, json, yaml, template) (default "table")
-      --plain                   Disable borders and colors (machine-readable output)
-  -q, --quiet                   Suppress non-essential output
-      --raw                     Print the exact device response(s) as a JSON array and suppress normal output
-      --refresh                 Bypass cache and fetch fresh data from device
-      --template string         Go template string for output (use with -o template)
+      --config string             Config file (default $HOME/.config/shelly/config.yaml)
+  -F, --fields[=true|false]       Print available field names for use with --jq and --template
+  -Q, --jq stringArray            Apply jq expression to filter output (repeatable, joined with |)
+      --log-categories string     Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
+      --log-json[=true|false]     Output logs in JSON format
+      --no-color[=true|false]     Disable colored output
+      --no-headers[=true|false]   Hide table headers in output
+      --offline[=true|false]      Only read from cache, error on cache miss
+  -o, --output string             Output format (table, json, yaml, template) (default "table")
+      --plain[=true|false]        Disable borders and colors (machine-readable output)
+  -q, --quiet[=true|false]        Suppress non-essential output
+      --raw[=true|false]          Print the exact device response(s) as a JSON array and suppress normal output
+      --refresh[=true|false]      Bypass cache and fetch fresh data from device
+      --template string           Go template string for output (use with -o template)
 ```
 
 ### SEE ALSO

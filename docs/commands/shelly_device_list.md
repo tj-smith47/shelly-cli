@@ -61,32 +61,32 @@ shelly device list [flags]
 ### Options
 
 ```
-  -g, --generation int    Filter by generation (1, 2, or 3)
-  -h, --help              help for list
-  -p, --platform string   Filter by platform (e.g., shelly, tasmota)
-      --refresh           Force refresh device metadata from hardware
-  -t, --type string       Filter by device type
-  -u, --updates-first     Sort devices with available updates first
-  -V, --version           Show firmware version information
+  -g, --generation int               Filter by generation (1, 2, or 3)
+  -h, --help[=true|false]            help for list
+  -p, --platform string              Filter by platform (e.g., shelly, tasmota)
+      --refresh[=true|false]         Force refresh device metadata from hardware
+  -t, --type string                  Filter by device type
+  -u, --updates-first[=true|false]   Sort devices with available updates first
+  -V, --version[=true|false]         Show firmware version information
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string           Config file (default $HOME/.config/shelly/config.yaml)
-  -F, --fields                  Print available field names for use with --jq and --template
-  -Q, --jq stringArray          Apply jq expression to filter output (repeatable, joined with |)
-      --log-categories string   Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
-      --log-json                Output logs in JSON format
-      --no-color                Disable colored output
-      --no-headers              Hide table headers in output
-      --offline                 Only read from cache, error on cache miss
-  -o, --output string           Output format (table, json, yaml, template) (default "table")
-      --plain                   Disable borders and colors (machine-readable output)
-  -q, --quiet                   Suppress non-essential output
-      --raw                     Print the exact device response(s) as a JSON array and suppress normal output
-      --template string         Go template string for output (use with -o template)
-  -v, --verbose count           Increase verbosity (-v=info, -vv=debug, -vvv=trace)
+      --config string             Config file (default $HOME/.config/shelly/config.yaml)
+  -F, --fields[=true|false]       Print available field names for use with --jq and --template
+  -Q, --jq stringArray            Apply jq expression to filter output (repeatable, joined with |)
+      --log-categories string     Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
+      --log-json[=true|false]     Output logs in JSON format
+      --no-color[=true|false]     Disable colored output
+      --no-headers[=true|false]   Hide table headers in output
+      --offline[=true|false]      Only read from cache, error on cache miss
+  -o, --output string             Output format (table, json, yaml, template) (default "table")
+      --plain[=true|false]        Disable borders and colors (machine-readable output)
+  -q, --quiet[=true|false]        Suppress non-essential output
+      --raw[=true|false]          Print the exact device response(s) as a JSON array and suppress normal output
+      --template string           Go template string for output (use with -o template)
+  -v, --verbose count             Increase verbosity (-v=info, -vv=debug, -vvv=trace)
 ```
 
 ### SEE ALSO

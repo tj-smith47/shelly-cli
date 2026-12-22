@@ -389,8 +389,10 @@ func (s *Service) restoreGen2Backup(ctx context.Context, identifier string, devi
 // WiFi.GetConfig result) for WiFi.SetConfig and overlays ov when it is non-nil.
 // The stations' pass and is_open keys are always removed first: the device
 // derives is_open from the passphrase and ignores a write of it (seen on a Plus
-// 2PM), and a station written without pass keeps the key the device has. A pass
-// is then written only for an explicit password, or empty for Open. With ov,
+// 2PM). A pass is then written only for an explicit password, or empty for
+// Open. A station left without one keeps the network the device has: the
+// device refuses an ssid sent without a pass, so the SDK restore removes that
+// ssid and warns when it named a network. With ov,
 // SSID is replaced only when given and a static IP switches the station to
 // static IPv4 addressing, its gateway, netmask and DNS falling back to the
 // backup's static settings by the same rule as a Gen1 restore. Without ov the

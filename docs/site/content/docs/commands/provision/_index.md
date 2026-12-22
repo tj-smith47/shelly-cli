@@ -103,48 +103,48 @@ shelly provision [flags]
 ### Options
 
 ```
-      --all                    Provision every discovered device instead of choosing from a list
-      --ap-only                Only discover via WiFi AP (Gen1 devices)
-      --ble-only               Only discover via BLE (Gen2+ devices)
-      --disable-ap             Turn off a Gen2+ device's access point once it answers on the LAN (WiFi AP onboarding)
-      --discover-only          List discoverable unprovisioned devices as JSON and exit (no provisioning)
-      --dns string             DNS server for the static IP
-      --from-device string     Clone config from existing device
-      --from-template string   Apply saved template after provisioning
-      --gateway string         Gateway for the static IP
-  -h, --help                   help for provision
-      --name string            Device name to assign after provisioning
-      --netmask string         Netmask for the static IP (e.g. 255.255.254.0)
-      --no-cloud               Disable cloud on provisioned devices
-      --open                   Join a network that has no password
-      --password string        WiFi password for the network (when omitted and one is needed, the passphrase stored on this host for it is used)
-      --password-stdin         Read the WiFi password from stdin
-      --ssid string            WiFi SSID for provisioning
-      --static-ip string       Assign a static IP to the device (requires --gateway and --netmask)
-      --target-ap string       Provision only the device whose AP SSID matches (non-interactive single device)
-      --timeout duration       Discovery timeout (default 2m0s)
-      --timezone string        Timezone to set on device
-  -y, --yes                    Skip confirmation prompt
+      --all[=true|false]              Provision every discovered device instead of choosing from a list
+      --ap-only[=true|false]          Only discover via WiFi AP (Gen1 devices)
+      --ble-only[=true|false]         Only discover via BLE (Gen2+ devices)
+      --disable-ap[=true|false]       Turn off a Gen2+ device's access point once it answers on the LAN (WiFi AP onboarding)
+      --discover-only[=true|false]    List discoverable unprovisioned devices as JSON and exit (no provisioning)
+      --dns string                    DNS server for the static IP
+      --from-device string            Clone config from existing device
+      --from-template string          Apply saved template after provisioning
+      --gateway string                Gateway for the static IP
+  -h, --help[=true|false]             help for provision
+      --name string                   Device name to assign after provisioning
+      --netmask string                Netmask for the static IP (e.g. 255.255.254.0)
+      --no-cloud[=true|false]         Disable cloud on provisioned devices
+      --open[=true|false]             Join a network that has no password
+      --password string               WiFi password for the network (when omitted and one is needed, the passphrase stored on this host for it is used)
+      --password-stdin[=true|false]   Read the WiFi password from stdin
+      --ssid string                   WiFi SSID for provisioning
+      --static-ip string              Assign a static IP to the device (requires --gateway and --netmask)
+      --target-ap string              Provision only the device whose AP SSID matches (non-interactive single device)
+      --timeout duration              Discovery timeout (default 2m0s)
+      --timezone string               Timezone to set on device
+  -y, --yes[=true|false]              Skip confirmation prompt
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string           Config file (default $HOME/.config/shelly/config.yaml)
-  -F, --fields                  Print available field names for use with --jq and --template
-  -Q, --jq stringArray          Apply jq expression to filter output (repeatable, joined with |)
-      --log-categories string   Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
-      --log-json                Output logs in JSON format
-      --no-color                Disable colored output
-      --no-headers              Hide table headers in output
-      --offline                 Only read from cache, error on cache miss
-  -o, --output string           Output format (table, json, yaml, template) (default "table")
-      --plain                   Disable borders and colors (machine-readable output)
-  -q, --quiet                   Suppress non-essential output
-      --raw                     Print the exact device response(s) as a JSON array and suppress normal output
-      --refresh                 Bypass cache and fetch fresh data from device
-      --template string         Go template string for output (use with -o template)
-  -v, --verbose count           Increase verbosity (-v=info, -vv=debug, -vvv=trace)
+      --config string             Config file (default $HOME/.config/shelly/config.yaml)
+  -F, --fields[=true|false]       Print available field names for use with --jq and --template
+  -Q, --jq stringArray            Apply jq expression to filter output (repeatable, joined with |)
+      --log-categories string     Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
+      --log-json[=true|false]     Output logs in JSON format
+      --no-color[=true|false]     Disable colored output
+      --no-headers[=true|false]   Hide table headers in output
+      --offline[=true|false]      Only read from cache, error on cache miss
+  -o, --output string             Output format (table, json, yaml, template) (default "table")
+      --plain[=true|false]        Disable borders and colors (machine-readable output)
+  -q, --quiet[=true|false]        Suppress non-essential output
+      --raw[=true|false]          Print the exact device response(s) as a JSON array and suppress normal output
+      --refresh[=true|false]      Bypass cache and fetch fresh data from device
+      --template string           Go template string for output (use with -o template)
+  -v, --verbose count             Increase verbosity (-v=info, -vv=debug, -vvv=trace)
 ```
 
 ### SEE ALSO

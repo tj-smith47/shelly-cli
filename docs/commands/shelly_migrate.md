@@ -73,51 +73,51 @@ shelly migrate <source-device> <target-device> [flags]
 ### Options
 
 ```
-      --allow-firmware-downgrade   Force the older-firmware config write instead of the automatic firmware update (Gen1; the target is updated to matched firmware by default when the source is newer — this skips that and accepts the reboot-loop risk)
-      --ap-ip string               Static host IP to use on the target's AP subnet during --to-ap (default 192.168.33.133)
-      --dns string                 Static IPv4 nameserver (with --static-ip; default: the source device's)
-      --dry-run                    Show what would be changed without applying
-      --firmware-url string        Firmware image for the automatic downgrade-recovery update (default: derived from the source device model)
-      --force                      Force migration between different device types
-      --gateway string             Static IPv4 default gateway (with --static-ip; default: the source device's)
-  -h, --help                       help for migrate
-      --name string                Set the target device name (default: the target's alias when the source is another device; a target migrated from its own backup keeps the name it recorded)
-      --netmask string             Static IPv4 subnet mask (with --static-ip; default: the source device's)
-      --open                       Join a network that has no password
-      --password string            WiFi password for the network (when omitted and one is needed, the passphrase stored on this host for it is used)
-      --password-stdin             Read the WiFi password from stdin
-      --reset-source               Factory reset source device after migration (default true)
-      --skip-auth                  Skip authentication configuration
-      --skip-meters                Skip migrating meter/energy-meter configuration (e.g. overpower limits)
-      --skip-network               Skip network configuration (WiFi, Ethernet)
-      --skip-schedules             Skip schedule migration
-      --skip-scripts               Skip script migration
-      --skip-state                 Skip migrating live component state (color temperature, brightness); apply configuration only
-      --skip-webhooks              Skip webhook migration
-      --ssid string                Override the WiFi SSID the target joins (defaults to the source's network)
-      --static-ip string           Assign this static IPv4 to the target instead of copying the source's IP (--gateway, --netmask and --dns default to the source device's)
-      --to-ap string               Migrate onto a target at its factory WiFi AP with this SSID (hops host WiFi; source is never reset)
-  -y, --yes                        Skip confirmation prompt
+      --allow-firmware-downgrade[=true|false]   Force the older-firmware config write instead of the automatic firmware update (Gen1; the target is updated to matched firmware by default when the source is newer — this skips that and accepts the reboot-loop risk)
+      --ap-ip string                            Static host IP to use on the target's AP subnet during --to-ap (default 192.168.33.133)
+      --dns string                              Static IPv4 nameserver (with --static-ip; default: the source device's)
+      --dry-run[=true|false]                    Show what would be changed without applying
+      --firmware-url string                     Firmware image for the automatic downgrade-recovery update (default: derived from the source device model)
+      --force[=true|false]                      Force migration between different device types
+      --gateway string                          Static IPv4 default gateway (with --static-ip; default: the source device's)
+  -h, --help[=true|false]                       help for migrate
+      --name string                             Set the target device name (default: the target's alias when the source is another device; a target migrated from its own backup keeps the name it recorded)
+      --netmask string                          Static IPv4 subnet mask (with --static-ip; default: the source device's)
+      --open[=true|false]                       Join a network that has no password
+      --password string                         WiFi password for the network (when omitted and one is needed, the passphrase stored on this host for it is used)
+      --password-stdin[=true|false]             Read the WiFi password from stdin
+      --reset-source[=true|false]               Factory reset source device after migration (default true)
+      --skip-auth[=true|false]                  Skip authentication configuration
+      --skip-meters[=true|false]                Skip migrating meter/energy-meter configuration (e.g. overpower limits)
+      --skip-network[=true|false]               Skip network configuration (WiFi, Ethernet)
+      --skip-schedules[=true|false]             Skip schedule migration
+      --skip-scripts[=true|false]               Skip script migration
+      --skip-state[=true|false]                 Skip migrating live component state (color temperature, brightness); apply configuration only
+      --skip-webhooks[=true|false]              Skip webhook migration
+      --ssid string                             Override the WiFi SSID the target joins (defaults to the source's network)
+      --static-ip string                        Assign this static IPv4 to the target instead of copying the source's IP (--gateway, --netmask and --dns default to the source device's)
+      --to-ap string                            Migrate onto a target at its factory WiFi AP with this SSID (hops host WiFi; source is never reset)
+  -y, --yes[=true|false]                        Skip confirmation prompt
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string           Config file (default $HOME/.config/shelly/config.yaml)
-  -F, --fields                  Print available field names for use with --jq and --template
-  -Q, --jq stringArray          Apply jq expression to filter output (repeatable, joined with |)
-      --log-categories string   Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
-      --log-json                Output logs in JSON format
-      --no-color                Disable colored output
-      --no-headers              Hide table headers in output
-      --offline                 Only read from cache, error on cache miss
-  -o, --output string           Output format (table, json, yaml, template) (default "table")
-      --plain                   Disable borders and colors (machine-readable output)
-  -q, --quiet                   Suppress non-essential output
-      --raw                     Print the exact device response(s) as a JSON array and suppress normal output
-      --refresh                 Bypass cache and fetch fresh data from device
-      --template string         Go template string for output (use with -o template)
-  -v, --verbose count           Increase verbosity (-v=info, -vv=debug, -vvv=trace)
+      --config string             Config file (default $HOME/.config/shelly/config.yaml)
+  -F, --fields[=true|false]       Print available field names for use with --jq and --template
+  -Q, --jq stringArray            Apply jq expression to filter output (repeatable, joined with |)
+      --log-categories string     Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
+      --log-json[=true|false]     Output logs in JSON format
+      --no-color[=true|false]     Disable colored output
+      --no-headers[=true|false]   Hide table headers in output
+      --offline[=true|false]      Only read from cache, error on cache miss
+  -o, --output string             Output format (table, json, yaml, template) (default "table")
+      --plain[=true|false]        Disable borders and colors (machine-readable output)
+  -q, --quiet[=true|false]        Suppress non-essential output
+      --raw[=true|false]          Print the exact device response(s) as a JSON array and suppress normal output
+      --refresh[=true|false]      Bypass cache and fetch fresh data from device
+      --template string           Go template string for output (use with -o template)
+  -v, --verbose count             Increase verbosity (-v=info, -vv=debug, -vvv=trace)
 ```
 
 ### SEE ALSO

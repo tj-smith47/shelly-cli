@@ -82,46 +82,46 @@ shelly init [flags]
 ### Options
 
 ```
-      --aliases                     Install default command aliases (opt-in)
-      --all-networks                Scan all detected subnets without prompting
-      --api-mode string             API mode: local,cloud,auto (default: local)
-      --check                       Verify current setup without making changes
-      --cloud-email string          Shelly Cloud email (enables cloud setup)
-      --cloud-password string       Shelly Cloud password (enables cloud setup)
-      --cloud-password-stdin        Read the Shelly Cloud password from stdin (enables cloud setup)
-      --completions string          Install completions for shells: bash,zsh,fish,powershell (comma-separated)
-      --defaults                    Use sensible defaults for all prompts (no interactive questions)
-      --device stringArray          Device spec: name=ip[:user:pass] (repeatable)
-      --devices-json stringArray    JSON device(s): file path, array, or single object (repeatable)
-      --discover                    Run device discovery without prompting
-      --discover-modes string       Discovery modes: http,mdns,coiot,ble,all (comma-separated) (default "http")
-      --discover-timeout duration   Discovery timeout (default 2m0s)
-      --force                       Overwrite existing configuration
-  -h, --help                        help for init
-      --network stringArray         Subnet(s) for HTTP probe discovery (repeatable)
-      --no-color                    Disable colors in output
-      --output-format string        Set output format: table,json,yaml (default: table)
-      --telemetry                   Enable anonymous usage telemetry (opt-in)
-      --theme string                Set theme (default: dracula)
+      --aliases[=true|false]                Install default command aliases (opt-in)
+      --all-networks[=true|false]           Scan all detected subnets without prompting
+      --api-mode string                     API mode: local,cloud,auto (default: local)
+      --check[=true|false]                  Verify current setup without making changes
+      --cloud-email string                  Shelly Cloud email (enables cloud setup)
+      --cloud-password string               Shelly Cloud password (enables cloud setup)
+      --cloud-password-stdin[=true|false]   Read the Shelly Cloud password from stdin (enables cloud setup)
+      --completions string                  Install completions for shells: bash,zsh,fish,powershell (comma-separated)
+      --defaults[=true|false]               Use sensible defaults for all prompts (no interactive questions)
+      --device stringArray                  Device spec: name=ip[:user:pass] (repeatable)
+      --devices-json stringArray            JSON device(s): file path, array, or single object (repeatable)
+      --discover[=true|false]               Run device discovery without prompting
+      --discover-modes string               Discovery modes: http,mdns,coiot,ble,all (comma-separated) (default "http")
+      --discover-timeout duration           Discovery timeout (default 2m0s)
+      --force[=true|false]                  Overwrite existing configuration
+  -h, --help[=true|false]                   help for init
+      --network stringArray                 Subnet(s) for HTTP probe discovery (repeatable)
+      --no-color[=true|false]               Disable colors in output
+      --output-format string                Set output format: table,json,yaml (default: table)
+      --telemetry[=true|false]              Enable anonymous usage telemetry (opt-in)
+      --theme string                        Set theme (default: dracula)
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string           Config file (default $HOME/.config/shelly/config.yaml)
-  -F, --fields                  Print available field names for use with --jq and --template
-  -Q, --jq stringArray          Apply jq expression to filter output (repeatable, joined with |)
-      --log-categories string   Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
-      --log-json                Output logs in JSON format
-      --no-headers              Hide table headers in output
-      --offline                 Only read from cache, error on cache miss
-  -o, --output string           Output format (table, json, yaml, template) (default "table")
-      --plain                   Disable borders and colors (machine-readable output)
-  -q, --quiet                   Suppress non-essential output
-      --raw                     Print the exact device response(s) as a JSON array and suppress normal output
-      --refresh                 Bypass cache and fetch fresh data from device
-      --template string         Go template string for output (use with -o template)
-  -v, --verbose count           Increase verbosity (-v=info, -vv=debug, -vvv=trace)
+      --config string             Config file (default $HOME/.config/shelly/config.yaml)
+  -F, --fields[=true|false]       Print available field names for use with --jq and --template
+  -Q, --jq stringArray            Apply jq expression to filter output (repeatable, joined with |)
+      --log-categories string     Filter logs by category (comma-separated: network,api,device,config,auth,plugin)
+      --log-json[=true|false]     Output logs in JSON format
+      --no-headers[=true|false]   Hide table headers in output
+      --offline[=true|false]      Only read from cache, error on cache miss
+  -o, --output string             Output format (table, json, yaml, template) (default "table")
+      --plain[=true|false]        Disable borders and colors (machine-readable output)
+  -q, --quiet[=true|false]        Suppress non-essential output
+      --raw[=true|false]          Print the exact device response(s) as a JSON array and suppress normal output
+      --refresh[=true|false]      Bypass cache and fetch fresh data from device
+      --template string           Go template string for output (use with -o template)
+  -v, --verbose count             Increase verbosity (-v=info, -vv=debug, -vvv=trace)
 ```
 
 ### SEE ALSO
