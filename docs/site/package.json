@@ -15,7 +15,7 @@
     "@thulite/images": "^3.3.4",
     "@thulite/inline-svg": "^1.2.2",
     "@thulite/seo": "^2.4.4",
-    "@tabler/icons": "^3.57.0",
+    "@tabler/icons": "^3.60.0",
     "autoprefixer": "^10.7.1",
     "postcss": "^8.5.35",
     "postcss-cli": "^12.0.0",
